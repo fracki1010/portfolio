@@ -69,6 +69,13 @@ function AnimatedSection({ children, delay = 0, className = "" }) {
 
 const projects = [
   {
+    title: "Padel Proactive",
+    description: "Plataforma de turnos para una cancha de pádel con chatbot de WhatsApp. El backend API y el worker de WhatsApp son servicios separados, comunicados por colas en Redis.",
+    image: null,
+    tech: ["React", "Express", "MongoDB", "Redis", "BullMQ", "Docker", "IA"],
+    link: null
+  },
+  {
     title: "Gimnasio Corpore Sano",
     description: "Plataforma de gestión de gimnasio con control de usuarios, pagos, deudas y horarios, con un chatbot con ia.",
     image: project1,
@@ -275,8 +282,9 @@ function App() {
 
           {/* --- PROJECTS --- */}
           {projects.map((project, idx) => (
-            <AnimatedSection key={idx} delay={idx * 0.15} className="col-span-1 md:col-span-2 lg:col-span-3 md:row-span-3">
+            <AnimatedSection key={idx} delay={idx * 0.15} className={`col-span-1 md:row-span-3 ${idx === projects.length - 1 && projects.length % 2 === 1 ? "md:col-span-4 lg:col-span-6" : "md:col-span-2 lg:col-span-3"}`}>
               <div className="glass-card relative group overflow-hidden h-full min-h-[22rem]">
+                {project.image && (
                 <div className="absolute inset-0 z-0">
                   <img 
                     src={project.image} 
@@ -285,6 +293,7 @@ function App() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#09090b] via-[#09090b]/60 to-transparent" />
                 </div>
+              )}
                 
                 <div className="absolute inset-0 z-10 p-5 sm:p-8 flex flex-col justify-end gap-3">
                   {/* Tech tags - always visible on mobile, slide on desktop */}
@@ -301,7 +310,8 @@ function App() {
                     {project.description}
                   </p>
                   {/* Button - always visible on mobile, hover reveal on desktop */}
-                  <a 
+                  {project.link && (
+                    <a
                     href={project.link} 
                     target="_blank" 
                     rel="noopener noreferrer"
@@ -309,6 +319,7 @@ function App() {
                   >
                     Ver Proyecto <ExternalLink className="w-3 h-3" />
                   </a>
+                  )}
                 </div>
               </div>
             </AnimatedSection>
