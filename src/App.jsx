@@ -169,11 +169,11 @@ function App() {
                 Hola, soy <span className="text-indigo-300">Franco</span>
               </h1>
               <p className="text-base sm:text-lg text-white/80 leading-relaxed font-light">
-                Soy <span className="text-white font-semibold">Técnico Superior en Desarrollo de Software</span> con cuatro años de experiencia. A mis 23 años, viviendo en Mendoza, busco constantemente nuevos desafíos para crecer profesionalmente y contribuir con soluciones innovadoras.
+                Soy <span className="text-white font-semibold">Técnico Superior en Desarrollo de Software</span> con proyectos propios desde 2024, algunos vendidos a clientes, y simulaciones de trabajo. A mis 23 años, viviendo en Mendoza, busco constantemente nuevos desafíos para crecer profesionalmente y contribuir con soluciones innovadoras.
               </p>
               <div className="flex flex-wrap justify-center md:justify-start gap-4 text-sm text-white/50">
                 <span className="flex items-center gap-1"><MapPin className="w-4 h-4" /> Mendoza, AR</span>
-                <span className="flex items-center gap-1"><Briefcase className="w-4 h-4" /> 4 años exp.</span>
+                <span className="flex items-center gap-1"><Briefcase className="w-4 h-4" /> Proyectos desde 2024</span>
               </div>
             </div>
           </motion.div>
