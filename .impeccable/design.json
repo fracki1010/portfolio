@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T00:00:00Z",
+  "title": "Design System: Franco Galdame Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "surface-ink": { "role": "neutral", "displayName": "Midnight Ink", "canonical": "#09090b", "tonalRamp": ["#09090b", "#18181b", "#27272a", "#3f3f46", "#52525b", "#71717a", "#a1a1aa", "#e4e4e7"] },
+      "glow-indigo-deep": { "role": "neutral", "displayName": "Deep Indigo Bloom", "canonical": "#1e1b4b", "tonalRamp": ["#0f0d2a", "#1e1b4b", "#2e2a6b", "#3f3a8c", "#4f46e5", "#6366f1", "#a5b4fc", "#e0e7ff"] },
+      "accent-indigo-600": { "role": "primary", "displayName": "Indigo Action", "canonical": "#4f46e5", "tonalRamp": ["#1e1b4b", "#312e81", "#3730a3", "#4338ca", "#4f46e5", "#6366f1", "#818cf8", "#c7d2fe"] },
+      "accent-indigo-500": { "role": "primary", "displayName": "Indigo Lift", "canonical": "#6366f1", "tonalRamp": ["#1e1b4b", "#312e81", "#3730a3", "#4338ca", "#4f46e5", "#6366f1", "#818cf8", "#c7d2fe"] },
+      "accent-indigo-400": { "role": "secondary", "displayName": "Indigo Mist", "canonical": "#818cf8", "tonalRamp": ["#1e1b4b", "#312e81", "#3730a3", "#4338ca", "#4f46e5", "#6366f1", "#818cf8", "#c7d2fe"] },
+      "accent-indigo-300": { "role": "secondary", "displayName": "Indigo Pale", "canonical": "#a5b4fc", "tonalRamp": ["#1e1b4b", "#312e81", "#3730a3", "#4338ca", "#4f46e5", "#6366f1", "#818cf8", "#c7d2fe"] },
+      "accent-cyan-400": { "role": "tertiary", "displayName": "Cyan Signal", "canonical": "#22d3ee", "tonalRamp": ["#083344", "#155e75", "#0e7490", "#0891b2", "#06b6d4", "#22d3ee", "#67e8f9", "#cffafe"] },
+      "accent-cyan-500": { "role": "tertiary", "displayName": "Cyan Signal Deep", "canonical": "#06b6d4", "tonalRamp": ["#083344", "#155e75", "#0e7490", "#0891b2", "#06b6d4", "#22d3ee", "#67e8f9", "#cffafe"] },
+      "accent-emerald-400": { "role": "tertiary", "displayName": "Emerald Status", "canonical": "#34d399", "tonalRamp": ["#022c22", "#065f46", "#047857", "#059669", "#10b981", "#34d399", "#6ee7b7", "#d1fae5"] },
+      "accent-emerald-500": { "role": "tertiary", "displayName": "Emerald Status Deep", "canonical": "#10b981", "tonalRamp": ["#022c22", "#065f46", "#047857", "#059669", "#10b981", "#34d399", "#6ee7b7", "#d1fae5"] },
+      "text-primary": { "role": "neutral", "displayName": "Soft White", "canonical": "rgba(255,255,255,0.92)", "tonalRamp": [] },
+      "text-muted": { "role": "neutral", "displayName": "Muted White", "canonical": "rgba(255,255,255,0.5)", "tonalRamp": [] },
+      "glass-fill": { "role": "neutral", "displayName": "Glass Fill", "canonical": "rgba(255,255,255,0.05)", "tonalRamp": [] },
+      "glass-border": { "role": "neutral", "displayName": "Glass Edge", "canonical": "rgba(255,255,255,0.10)", "tonalRamp": [] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero name only." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles." },
+      "body": { "displayName": "Body", "purpose": "Paragraph copy; weight 300 by design." },
+      "label": { "displayName": "Label", "purpose": "Uppercase tracked badges, tags, buttons, status." }
+    },
+    "shadows": [
+      { "name": "indigo-action", "value": "0 10px 15px -3px rgba(79,70,229,0.2)", "purpose": "Primary button resting state only." }
+    ],
+    "motion": [
+      { "name": "glass-transition", "value": "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Glass card hover lift and fill change." }
+    ],
+    "breakpoints": [
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main call-to-action, indigo fill with tracked uppercase label.",
+      "html": "<button class=\"ds-btn-primary\">Ver Proyecto</button>",
+      "css": ".ds-btn-primary { background: #4f46e5; color: rgba(255,255,255,0.92); padding: 10px 24px; border-radius: 0.75rem; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border: none; box-shadow: 0 10px 15px -3px rgba(79,70,229,0.2); transition: background 0.2s; } .ds-btn-primary:hover { background: #6366f1; } .ds-btn-primary:active { transform: scale(0.95); }"
+    },
+    {
+      "name": "Glass Card",
+      "kind": "card",
+      "refersTo": "glass-card",
+      "description": "Translucent panel with hairline border and hover lift.",
+      "html": "<div class=\"ds-glass-card\"><h3>Title</h3></div>",
+      "css": ".ds-glass-card { background: rgba(255,255,255,0.05); backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.10); border-radius: 2rem; padding: 2rem; transition: all 0.3s cubic-bezier(0.4,0,0.2,1); } .ds-glass-card:hover { background: rgba(255,255,255,0.10); border-color: rgba(255,255,255,0.20); transform: translateY(-4px); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Midnight Glass",
+    "overview": "The page sits on a near-black ground lit by a single indigo bloom at the top. Content lives on translucent, blurred panels with hairline borders, so the glow reads through the glass rather than sitting behind a solid box.",
+    "keyCharacteristics": [
+      "Dark-first, with a single indigo radial glow at the top of the page.",
+      "Translucent glass panels with 1px white borders and heavy backdrop blur.",
+      "Large radii (2rem) on panels, medium radii (0.75rem) on controls.",
+      "Tiny uppercase tracked labels as the navigational voice."
+    ],
+    "rules": [
+      { "name": "The One Accent Rule", "body": "Indigo is the only interactive accent. Cyan and emerald are decorative or status-only.", "section": "colors" },
+      { "name": "The Light Body Rule", "body": "Body copy stays at weight 300 for contrast against glass. Do not raise it to 400 or 500 to fix readability; increase size or contrast instead.", "section": "typography" },
+      { "name": "The Glass Not Slab Rule", "body": "Panels never get opaque fills or drop shadows at rest. Depth is conveyed by blur and the border.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep panels translucent with blur and hairline borders.",
+      "Do use indigo for every interactive accent.",
+      "Do keep uppercase tracked labels for navigation-like and status text."
+    ],
+    "donts": [
+      "Don't use opaque or drop-shadowed panels at rest.",
+      "Don't introduce a second interactive accent color.",
+      "Don't lift body copy above weight 300 to fix readability.",
+      "Don't use gradient text anywhere. Emphasis comes from weight or size."
+    ]
+  }
+}
