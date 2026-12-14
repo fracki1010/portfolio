@@ -1,6 +1,10 @@
 import "./App.css";
 import profile from "./assets/profile.png";
-import project1 from "./assets/project1.png";
+import corporeSanoDashboard from "./assets/corpore-sano/dashboard.webp";
+import corporeSanoPagos from "./assets/corpore-sano/pagos.webp";
+import corporeSanoClientes from "./assets/corpore-sano/clientes.webp";
+import corporeSanoPerfil from "./assets/corpore-sano/perfil-cliente.webp";
+import corporeSanoConfiguracion from "./assets/corpore-sano/configuracion.webp";
 import project2 from "./assets/project2.png";
 import { motion, useInView, useMotionValueEvent, useScroll } from "framer-motion";
 import { 
@@ -12,7 +16,7 @@ import {
 } from "react-icons/si";
 import { TbBrandFlutter } from "react-icons/tb";
 import { TailwindIcon } from './components/TailwindIcon.jsx';
-import { Mail, MapPin, Briefcase, Sparkles, Send, Code2, Bot, Brain, Database, ExternalLink, ArrowUp } from "lucide-react";
+import { Mail, MapPin, Briefcase, Sparkles, Send, Code2, Bot, Brain, Database, ExternalLink, ArrowUp, ChevronLeft, ChevronRight } from "lucide-react";
 import { useRef, useState } from "react";
 
 const containerVariants = {
@@ -71,25 +75,67 @@ const projects = [
   {
     title: "Padel Proactive",
     description: "Plataforma de turnos para una cancha de pádel con chatbot de WhatsApp. El backend API y el worker de WhatsApp son servicios separados, comunicados por colas en Redis.",
-    image: null,
+    images: [],
     tech: ["React", "Express", "MongoDB", "Redis", "BullMQ", "Docker", "IA"],
     link: null
   },
   {
     title: "Gimnasio Corpore Sano",
     description: "Plataforma de gestión de gimnasio con control de usuarios, pagos, deudas y horarios, con un chatbot con ia.",
-    image: project1,
+    images: [corporeSanoDashboard, corporeSanoPagos, corporeSanoClientes, corporeSanoPerfil, corporeSanoConfiguracion],
     tech: ["React", "Tailwind", "Node.js", "IA", "MongoDB", "Typescript", "Firebase"],
     link: "https://corporesano-app.web.app/clients"
   },
   {
     title: "Click Market",
     description: "App móvil para compra de productos en supermercados.",
-    image: project2,
+    images: [project2],
     tech: ["React", "Firebase", "Typescript", "Node.js", "MongoDB", "Tailwind"],
     link: "#"
   }
 ];
+
+function ProjectGallery({ images, title }) {
+  const [index, setIndex] = useState(0);
+  if (images.length === 0) return null;
+
+  const step = (delta) => setIndex((i) => (i + delta + images.length) % images.length);
+  const navClass = "absolute top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-black/40 backdrop-blur-md border border-white/10 text-white/80 hover:text-white hover:bg-black/60 transition-all md:opacity-0 md:group-hover:opacity-100";
+
+  return (
+    <>
+      <div className="absolute inset-0 z-0">
+        <img
+          src={images[index]}
+          alt={`${title} ${index + 1}`}
+          className="w-full h-full object-cover opacity-30 group-hover:opacity-40 transition-all duration-700 grayscale group-hover:grayscale-0 scale-110 group-hover:scale-100"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#09090b] via-[#09090b]/60 to-transparent" />
+      </div>
+      {images.length > 1 && (
+        <>
+          <button type="button" onClick={() => step(-1)} aria-label="Imagen anterior" className={`${navClass} left-3`}>
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+          <button type="button" onClick={() => step(1)} aria-label="Imagen siguiente" className={`${navClass} right-3`}>
+            <ChevronRight className="w-4 h-4" />
+          </button>
+          <div className="absolute top-4 right-4 z-20 flex gap-1.5">
+            {images.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => setIndex(i)}
+                aria-label={`Ver imagen ${i + 1}`}
+                className={`h-1.5 rounded-full transition-all ${i === index ? "w-4 bg-indigo-400" : "w-1.5 bg-white/30 hover:bg-white/60"}`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </>
+  );
+}
 
 function SkillIcon({ icon: Icon, label, color, index = 0 }) {
   return (
@@ -284,16 +330,7 @@ function App() {
           {projects.map((project, idx) => (
             <AnimatedSection key={idx} delay={idx * 0.15} className={`col-span-1 md:row-span-3 ${idx === projects.length - 1 && projects.length % 2 === 1 ? "md:col-span-4 lg:col-span-6" : "md:col-span-2 lg:col-span-3"}`}>
               <div className="glass-card relative group overflow-hidden h-full min-h-[22rem]">
-                {project.image && (
-                <div className="absolute inset-0 z-0">
-                  <img 
-                    src={project.image} 
-                    alt={project.title} 
-                    className="w-full h-full object-cover opacity-30 group-hover:opacity-40 transition-all duration-700 grayscale group-hover:grayscale-0 scale-110 group-hover:scale-100"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#09090b] via-[#09090b]/60 to-transparent" />
-                </div>
-              )}
+                <ProjectGallery images={project.images} title={project.title} />
                 
                 <div className="absolute inset-0 z-10 p-5 sm:p-8 flex flex-col justify-end gap-3">
                   {/* Tech tags - always visible on mobile, slide on desktop */}
