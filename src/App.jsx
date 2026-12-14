@@ -228,7 +228,7 @@ function App() {
             variants={itemVariants}
             className="glass-card col-span-1 md:col-span-1 lg:col-span-1 row-span-1 p-4 flex items-center justify-around bg-white/[0.02]"
           >
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors group">
+            <a href="https://github.com/fracki1010" target="_blank" rel="noopener noreferrer" className="p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors group">
               <FaGithub className="w-6 h-6 group-hover:scale-110 transition-transform" />
             </a>
             <div className="w-px h-8 bg-white/10" />
