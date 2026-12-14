@@ -73,7 +73,7 @@ const projects = [
     description: "Plataforma de gestión de gimnasio con control de usuarios, pagos, deudas y horarios, con un chatbot con ia.",
     image: project1,
     tech: ["React", "Tailwind", "Node.js", "IA", "MongoDB", "Typescript", "Firebase"],
-    link: "#https://corporesano-app.web.app/clients"
+    link: "https://corporesano-app.web.app/clients"
   },
   {
     title: "Click Market",
@@ -150,7 +150,7 @@ function App() {
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
             >
-              <div className="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-cyan-500 rounded-full blur opacity-25 group-hover:opacity-60 transition duration-1000 group-hover:duration-200"></div>
+              <div className="absolute -inset-1 bg-indigo-500 rounded-full blur opacity-25 group-hover:opacity-60 transition duration-1000 group-hover:duration-200"></div>
               <img
                 src={profile}
                 alt="profile"
@@ -159,7 +159,7 @@ function App() {
             </motion.div>
             <div className="flex-1 space-y-3 md:space-y-4 text-center md:text-left">
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold">
-                Hola, soy <span className="text-gradient">Franco</span>
+                Hola, soy <span className="text-indigo-300">Franco</span>
               </h1>
               <p className="text-base sm:text-lg text-white/80 leading-relaxed font-light">
                 Soy <span className="text-white font-semibold">Técnico Superior en Desarrollo de Software</span> con cuatro años de experiencia. A mis 23 años, viviendo en Mendoza, busco constantemente nuevos desafíos para crecer profesionalmente y contribuir con soluciones innovadoras.
