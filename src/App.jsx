@@ -275,8 +275,8 @@ function App() {
 
           {/* --- PROJECTS --- */}
           {projects.map((project, idx) => (
-            <AnimatedSection key={idx} delay={idx * 0.15} className="col-span-1 md:col-span-2 lg:col-span-3">
-              <div className="glass-card relative group overflow-hidden h-full">
+            <AnimatedSection key={idx} delay={idx * 0.15} className="col-span-1 md:col-span-2 lg:col-span-3 md:row-span-3">
+              <div className="glass-card relative group overflow-hidden h-full min-h-[22rem]">
                 <div className="absolute inset-0 z-0">
                   <img 
                     src={project.image} 
