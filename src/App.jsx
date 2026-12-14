@@ -5,6 +5,12 @@ import corporeSanoPagos from "./assets/corpore-sano/pagos.webp";
 import corporeSanoClientes from "./assets/corpore-sano/clientes.webp";
 import corporeSanoPerfil from "./assets/corpore-sano/perfil-cliente.webp";
 import corporeSanoConfiguracion from "./assets/corpore-sano/configuracion.webp";
+import padelCalendario from "./assets/padel-proactive/panel-calendario.webp";
+import padelPanel from "./assets/padel-proactive/panel-turnos.png";
+import padelClientes from "./assets/padel-proactive/clientes.png";
+import padelConfiguracion from "./assets/padel-proactive/configuracion.png";
+import padelSenas from "./assets/padel-proactive/senas-pagos.png";
+import padelTorneo from "./assets/padel-proactive/torneo-detalle.png";
 import project2 from "./assets/project2.png";
 import { motion, useInView, useMotionValueEvent, useScroll } from "framer-motion";
 import { 
@@ -75,7 +81,7 @@ const projects = [
   {
     title: "Padel Proactive",
     description: "Plataforma de turnos para una cancha de pádel con chatbot de WhatsApp. El backend API y el worker de WhatsApp son servicios separados, comunicados por colas en Redis.",
-    images: [],
+    images: [padelCalendario, padelPanel, padelSenas, padelConfiguracion, padelClientes, padelTorneo],
     tech: ["React", "Express", "MongoDB", "Redis", "BullMQ", "Docker", "IA"],
     link: null
   },
