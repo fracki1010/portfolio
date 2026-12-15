@@ -25,7 +25,7 @@ import mecaniqarOrdenes from "./assets/mecaniqar/ordenes.png";
 import mecaniqarVehiculo from "./assets/mecaniqar/vehiculo.webp";
 import mecaniqarClientes from "./assets/mecaniqar/clientes.png";
 import project2 from "./assets/project2.png";
-import { FaGithub, FaLinkedin, FaReact, FaJava, FaJs, FaNodeJs, FaPython } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaWhatsapp, FaReact, FaJava, FaJs, FaNodeJs, FaPython } from "react-icons/fa";
 import { SiExpress, SiMongodb, SiTypescript, SiExpo, SiNestjs } from "react-icons/si";
 import { TbBrandFlutter } from "react-icons/tb";
 import { TailwindIcon } from "./components/TailwindIcon.jsx";
@@ -111,6 +111,7 @@ const stats = [
 ];
 
 const EMAIL = "franconicolasgaldame@gmail.com";
+const WHATSAPP = "https://wa.me/542622517447";
 
 function Hero() {
   return (
@@ -148,6 +149,16 @@ function Hero() {
             className="grid h-12 w-12 place-items-center rounded-full border border-white/15 text-[#c9c9d6] transition-colors hover:border-amber-300 hover:text-white"
           >
             <FaGithub className="h-5 w-5" />
+          </a>
+          <a
+            href={WHATSAPP}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
+            title="WhatsApp"
+            className="grid h-12 w-12 place-items-center rounded-full border border-white/15 text-[#c9c9d6] transition-colors hover:border-amber-300 hover:text-white"
+          >
+            <FaWhatsapp className="h-5 w-5" />
           </a>
           <a
             href="https://www.linkedin.com/in/franco-nicolas-galdame"
@@ -232,6 +243,33 @@ function Principles() {
   );
 }
 
+function Experience() {
+  return (
+    <section className="grid gap-16 border-t border-white/10 py-24 md:grid-cols-2">
+      <div className="space-y-6">
+        <p className="text-xs uppercase tracking-[0.3em] text-[#9a9aab]">Experiencia</p>
+        <ul className="space-y-6">
+          <li className="space-y-2">
+            <h3 className="text-xl font-semibold">Creador de proyectos propios</h3>
+            <p className="leading-relaxed text-[#c9c9d6]">Creé sistemas propios, algunos vendidos a clientes.</p>
+          </li>
+          <li className="space-y-2">
+            <h3 className="text-xl font-semibold">Simulaciones de trabajo</h3>
+            <p className="leading-relaxed text-[#c9c9d6]">Ayudé en proyectos realizados en simulaciones de trabajo.</p>
+          </li>
+        </ul>
+      </div>
+      <div className="space-y-6">
+        <p className="text-xs uppercase tracking-[0.3em] text-[#9a9aab]">Idiomas</p>
+        <ul className="space-y-4 text-lg">
+          <li className="flex justify-between border-b border-white/10 pb-3"><span>Español</span><span className="text-[#9a9aab]">Nativo</span></li>
+          <li className="flex justify-between border-b border-white/10 pb-3"><span>Inglés</span><span className="text-[#9a9aab]">B1</span></li>
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 function ProjectEntry({ project, number }) {
   const { title, description, tech, link, images, alts = [] } = project;
   return (
@@ -303,12 +341,22 @@ function Contact() {
       <p className="mb-6 text-xs uppercase tracking-[0.3em] text-amber-300/80">Envíame un mail</p>
       <h2 className="text-5xl font-bold tracking-tight sm:text-7xl">¿Tienes un proyecto?</h2>
       <p className="mt-6 max-w-xl text-lg text-[#9a9aab]">Hablemos sobre cómo puedo ayudarte a construir tu próxima plataforma.</p>
-      <a
-        href={`mailto:${EMAIL}`}
-        className="mt-10 inline-flex max-w-full items-center gap-3 break-all border-b border-amber-300/40 pb-2 text-xl font-medium text-amber-300 transition-colors hover:text-white sm:text-3xl"
-      >
-        <Mail className="h-6 w-6 shrink-0" /> {EMAIL}
-      </a>
+      <div className="mt-10 flex flex-col items-start gap-6">
+        <a
+          href={`mailto:${EMAIL}`}
+          className="inline-flex max-w-full items-center gap-3 break-all border-b border-amber-300/40 pb-2 text-xl font-medium text-amber-300 transition-colors hover:text-white sm:text-3xl"
+        >
+          <Mail className="h-6 w-6 shrink-0" /> {EMAIL}
+        </a>
+        <a
+          href={WHATSAPP}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-3 border-b border-amber-300/40 pb-2 text-xl font-medium text-amber-300 transition-colors hover:text-white sm:text-3xl"
+        >
+          <FaWhatsapp className="h-6 w-6 shrink-0" /> +54 9 2622 517447
+        </a>
+      </div>
     </section>
   );
 }
@@ -332,6 +380,7 @@ export default function App() {
         </div>
         <Stack />
         <Principles />
+        <Experience />
         <Projects />
         <Process />
         <Contact />
