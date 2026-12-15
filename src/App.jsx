@@ -38,7 +38,7 @@ import { TbBrandFlutter } from "react-icons/tb";
 import { TailwindIcon } from './components/TailwindIcon.jsx';
 import { Mail, MapPin, Briefcase, Sparkles, Send, Code2, Bot, Brain, Database, ExternalLink, ArrowUp, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { createPortal, flushSync } from "react-dom";
+import { createPortal } from "react-dom";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -143,39 +143,17 @@ const projects = [
   }
 ];
 
-function ProjectRow({ project, id }) {
+function SpecimenDialog({ project, onClose }) {
   const { images, alts = [], title, description, tech, link } = project;
   const [index, setIndex] = useState(0);
-  const [open, setOpen] = useState(null);
-  const tileRefs = useRef([]);
-  const transitionName = `project-shot-${id}`;
-  const altText = (i) => alts[i] ?? `${title} ${i + 1}`;
   const step = (delta) => setIndex((i) => (i + delta + images.length) % images.length);
-
-  const runTransition = (fn) => {
-    if (!document.startViewTransition) return fn();
-    document.startViewTransition(fn);
-  };
-
-  const openAt = (i) => {
-    flushSync(() => setIndex(i));
-    runTransition(() => flushSync(() => setOpen(i)));
-  };
-
-  const close = () => {
-    const i = open;
-    runTransition(() => {
-      flushSync(() => setOpen(null));
-      tileRefs.current[i]?.focus();
-    });
-  };
+  const altText = (i) => alts[i] ?? `${title} ${i + 1}`;
 
   useEffect(() => {
-    if (open === null) return;
     const onKey = (e) => {
-      if (e.key === "Escape") close();
-      if (e.key === "ArrowLeft") step(-1);
-      if (e.key === "ArrowRight") step(1);
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowLeft") setIndex((i) => (i - 1 + images.length) % images.length);
+      if (e.key === "ArrowRight") setIndex((i) => (i + 1) % images.length);
     };
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
@@ -185,94 +163,115 @@ function ProjectRow({ project, id }) {
     };
   });
 
-  if (images.length === 0) return null;
-
-  const navClass = "absolute top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-white/80 hover:text-white hover:bg-black/70 transition-colors";
-
-  const viewer = open !== null && createPortal(
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`${title}, galería ampliada`}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 sm:p-10"
-      onClick={(e) => { if (e.target === e.currentTarget) close(); }}
+      aria-label={`Ficha de ${title}`}
+      className="fixed inset-0 z-50 bg-[#14302d]/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-8"
+      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
-      <img
-        key={index}
-        src={images[index]}
-        alt={altText(index)}
-        style={{ viewTransitionName: transitionName }}
-        className="max-w-full max-h-full object-contain"
-      />
-      <button type="button" autoFocus onClick={close} aria-label="Cerrar galería" className="absolute top-4 right-4 z-10 p-2 rounded-full bg-black/50 border border-white/10 text-white/80 hover:text-white hover:bg-black/70 transition-colors">
-        <X className="w-4 h-4" />
-      </button>
-      {images.length > 1 && (
-        <>
-          <button type="button" onClick={() => step(-1)} aria-label="Imagen anterior" className={`${navClass} left-3`}>
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-          <button type="button" onClick={() => step(1)} aria-label="Imagen siguiente" className={`${navClass} right-3`}>
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        </>
-      )}
+      <div className="relative w-full max-w-5xl max-h-full overflow-y-auto bg-[#eef3f2] rounded-2xl border border-[#c9d6d3] grid md:grid-cols-[1.6fr_1fr]">
+        <div className="relative bg-[#14302d] min-h-[16rem] md:min-h-[28rem] flex items-center justify-center p-4">
+          <img
+            key={index}
+            src={images[index]}
+            alt={altText(index)}
+            className="max-h-[65vh] w-full object-contain"
+          />
+          {images.length > 1 && (
+            <>
+              <button type="button" onClick={() => step(-1)} aria-label="Imagen anterior" className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-[#eef3f2]/20 text-[#f4f9f8] hover:bg-[#eef3f2]/35 transition-colors">
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button type="button" onClick={() => step(1)} aria-label="Imagen siguiente" className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-[#eef3f2]/20 text-[#f4f9f8] hover:bg-[#eef3f2]/35 transition-colors">
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </>
+          )}
+        </div>
+        <div className="p-5 sm:p-7 flex flex-col gap-5">
+          <div className="flex items-start justify-between gap-4">
+            <h3 className="text-xl font-bold">{title}</h3>
+            <button type="button" autoFocus onClick={onClose} aria-label="Cerrar ficha" className="p-2 rounded-full border border-[#c9d6d3] hover:border-[#3bb08f] transition-colors">
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+          <p className="text-sm font-light leading-relaxed text-white/70">{description}</p>
+          <div>
+            <p className="text-[10px] uppercase tracking-widest text-indigo-300 mb-2">Stack</p>
+            <ul className="flex flex-wrap gap-1.5">
+              {tech.map((t) => (
+                <li key={t} className="px-2 py-1 text-xs rounded-md border border-[#c9d6d3] bg-white">{t}</li>
+              ))}
+            </ul>
+          </div>
+          {link && link !== "#" && (
+            <a href={link} target="_blank" rel="noopener noreferrer" className="mt-auto self-start inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#2c8f78] text-[#f4f9f8] text-sm font-semibold hover:bg-[#3bb08f] transition-colors">
+              Ver proyecto <ExternalLink className="w-4 h-4" />
+            </a>
+          )}
+        </div>
+      </div>
     </div>,
     document.body
   );
+}
 
+function Specimen({ project, index, onOpen }) {
+  const large = index % 3 === 0;
   return (
-    <div className="space-y-3 transition-opacity duration-500 group-hover/wall:opacity-40 group-hover/wall:hover:opacity-100">
+    <button
+      type="button"
+      onClick={() => onOpen(project)}
+      className={`group text-left flex flex-col gap-3 ${large ? "md:col-span-2" : ""}`}
+    >
+      <div className={`relative w-full ${large ? "aspect-[16/9]" : "aspect-[4/5]"} rounded-2xl bg-[#14302d] border border-[#c9d6d3] group-hover:border-[#3bb08f] overflow-hidden transition-colors`}>
+        <img
+          src={project.images[0]}
+          alt={project.alts?.[0] ?? project.title}
+          loading="lazy"
+          className="w-full h-full object-contain p-4 transition-transform duration-700 ease-out group-hover:scale-105 group-focus-visible:scale-105"
+        />
+        <span className="absolute top-3 left-3 px-2 py-1 rounded bg-[#c9e7de] text-[10px] uppercase tracking-widest text-[#14302d] font-bold">
+          N° {String(index + 1).padStart(2, "0")}
+        </span>
+      </div>
       <div className="flex items-baseline justify-between gap-4 px-1">
-        <h3 className="text-lg sm:text-xl font-semibold text-white/90">{title}</h3>
-        {link && link !== "#" && (
-          <a href={link} target="_blank" rel="noopener noreferrer" className="shrink-0 inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-indigo-400 hover:text-indigo-300 transition-colors">
-            Ver proyecto <ExternalLink className="w-3.5 h-3.5" />
-          </a>
-        )}
+        <h3 className="text-lg font-semibold">{project.title}</h3>
+        <span className="shrink-0 text-[10px] uppercase tracking-widest text-indigo-300 group-hover:text-indigo-400 transition-colors">Ver ficha</span>
       </div>
-      <div className="flex gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory pb-3 [scrollbar-width:thin]">
-        {images.map((src, i) => (
-          <button
-            key={i}
-            ref={(el) => { tileRefs.current[i] = el; }}
-            type="button"
-            onClick={() => openAt(i)}
-            aria-label={`Ampliar ${altText(i)}`}
-            className="group/tile relative shrink-0 snap-start w-[18rem] sm:w-[24rem] aspect-[16/10] rounded-xl overflow-hidden border border-white/10 bg-black/40 cursor-zoom-in transition-transform duration-500 ease-out hover:scale-[1.03] focus-visible:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400 focus-visible:outline-offset-2"
-          >
-            <img
-              src={src}
-              alt={altText(i)}
-              loading="lazy"
-              style={{ viewTransitionName: open === null && i === index ? transitionName : undefined }}
-              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover/tile:scale-110 group-focus-visible/tile:scale-110"
-            />
-            <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 bg-black/80 text-left opacity-100 sm:opacity-0 sm:translate-y-2 sm:group-hover/tile:opacity-100 sm:group-hover/tile:translate-y-0 sm:group-focus-visible/tile:opacity-100 sm:group-focus-visible/tile:translate-y-0 transition-all duration-500">
-              <p className="text-sm font-semibold text-white">{altText(i)}</p>
-              <p className="text-xs text-white/70 font-light line-clamp-2">{description}</p>
-              <p className="mt-1.5 text-[10px] uppercase tracking-widest text-indigo-300">{tech.slice(0, 3).join(" · ")}</p>
-            </div>
-          </button>
-        ))}
-      </div>
-      {viewer}
-    </div>
+    </button>
   );
 }
 
 function ProjectWall({ projects }) {
+  const [open, setOpen] = useState(null);
+  const triggerRef = useRef(null);
+
+  const openSpecimen = (project) => {
+    triggerRef.current = document.activeElement;
+    setOpen(project);
+  };
+
+  const close = () => {
+    setOpen(null);
+    triggerRef.current?.focus();
+  };
+
   return (
     <AnimatedSection className="max-w-7xl mx-auto w-full mt-8 sm:mt-12 px-2">
-      <div className="flex items-end gap-3 mb-6 px-1">
+      <div className="flex items-end gap-3 mb-8 px-1">
         <Code2 className="w-5 h-5 sm:w-6 sm:h-6 text-indigo-400" />
         <h2 className="text-2xl sm:text-3xl font-bold">Proyectos <span className="text-white/20 font-light">Destacados</span></h2>
       </div>
-      <div className="group/wall space-y-10 sm:space-y-12">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-x-6 gap-y-12">
         {projects.map((project, idx) => (
-          <ProjectRow key={idx} project={project} id={idx} />
+          <Specimen key={idx} project={project} index={idx} onOpen={openSpecimen} />
         ))}
       </div>
+      <div className="mt-12 h-2 rounded-full bg-[#2c8f78]/25" aria-hidden="true" />
+      {open && <SpecimenDialog project={open} onClose={close} />}
     </AnimatedSection>
   );
 }
