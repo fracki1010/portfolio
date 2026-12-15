@@ -26,7 +26,7 @@ import mecaniqarVehiculo from "./assets/mecaniqar/vehiculo.webp";
 import mecaniqarClientes from "./assets/mecaniqar/clientes.png";
 import project2 from "./assets/project2.png";
 import { FaGithub, FaLinkedin, FaWhatsapp, FaReact, FaJava, FaJs, FaNodeJs, FaPython } from "react-icons/fa";
-import { SiExpress, SiMongodb, SiPostgresql, SiTypescript, SiExpo, SiNestjs, SiSpringboot, SiFastapi } from "react-icons/si";
+import { SiExpress, SiMongodb, SiMysql, SiPostgresql, SiTypescript, SiExpo, SiNestjs, SiSpringboot, SiFastapi } from "react-icons/si";
 import { TailwindIcon } from "./components/TailwindIcon.jsx";
 import { ArrowUpRight, Bot, Brain, Briefcase, Database, Mail, MapPin } from "lucide-react";
 
@@ -90,6 +90,7 @@ const stack = [
   { Icon: SiExpress, label: "Express", color: "#c9c9d6" },
   { Icon: SiMongodb, label: "MongoDB", color: "#4fb27a" },
   { Icon: SiPostgresql, label: "PostgreSQL", color: "#4169e1" },
+  { Icon: SiMysql, label: "MySQL", color: "#4479a1" },
   { Icon: FaPython, label: "Python", color: "#4b8bbe" },
   { Icon: SiSpringboot, label: "Spring Boot", color: "#6db33f" },
   { Icon: SiFastapi, label: "FastAPI", color: "#009688" },
