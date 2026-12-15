@@ -36,8 +36,9 @@ import {
 } from "react-icons/si";
 import { TbBrandFlutter } from "react-icons/tb";
 import { TailwindIcon } from './components/TailwindIcon.jsx';
-import { Mail, MapPin, Briefcase, Sparkles, Send, Code2, Bot, Brain, Database, ExternalLink, ArrowUp, ChevronLeft, ChevronRight } from "lucide-react";
-import { useRef, useState } from "react";
+import { Mail, MapPin, Briefcase, Sparkles, Send, Code2, Bot, Brain, Database, ExternalLink, ArrowUp, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal, flushSync } from "react-dom";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -142,8 +143,40 @@ const projects = [
   }
 ];
 
-function ProjectGallery({ images, alts = [], title }) {
+function ProjectGallery({ images, alts = [], title, id }) {
   const [index, setIndex] = useState(0);
+  const [open, setOpen] = useState(false);
+  const triggerRef = useRef(null);
+  const transitionName = `project-shot-${id}`;
+
+  const openViewer = () => {
+    if (!document.startViewTransition) return setOpen(true);
+    document.startViewTransition(() => flushSync(() => setOpen(true)));
+  };
+
+  const closeViewer = () => {
+    const close = () => {
+      flushSync(() => setOpen(false));
+      triggerRef.current?.focus();
+    };
+    if (!document.startViewTransition) return close();
+    document.startViewTransition(close);
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") closeViewer();
+      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "ArrowRight") step(1);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  });
 
   if (images.length === 0) {
     return (
@@ -155,17 +188,58 @@ function ProjectGallery({ images, alts = [], title }) {
 
   const step = (delta) => setIndex((i) => (i + delta + images.length) % images.length);
   const navClass = "absolute top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-white/80 hover:text-white hover:bg-black/70 transition-colors";
+  const iconClass = "absolute z-10 p-2 rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-white/80 hover:text-white hover:bg-black/70 transition-colors";
+  const altText = (i) => alts[i] ?? `${title} ${i + 1}`;
+
+  const viewer = open && createPortal(
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${title}, galería ampliada`}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 sm:p-10"
+      onClick={(e) => { if (e.target === e.currentTarget) closeViewer(); }}
+    >
+      <img
+        key={index}
+        src={images[index]}
+        alt={altText(index)}
+        style={{ viewTransitionName: transitionName }}
+        className="max-w-full max-h-full object-contain"
+      />
+      <button type="button" autoFocus onClick={closeViewer} aria-label="Cerrar galería" className={`${iconClass} top-4 right-4`}>
+        <X className="w-4 h-4" />
+      </button>
+      {images.length > 1 && (
+        <>
+          <button type="button" onClick={() => step(-1)} aria-label="Imagen anterior" className={`${navClass} left-3`}>
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+          <button type="button" onClick={() => step(1)} aria-label="Imagen siguiente" className={`${navClass} right-3`}>
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </>
+      )}
+    </div>,
+    document.body
+  );
 
   return (
     <div className="relative flex-1 h-[32rem] md:h-auto min-h-[16rem] bg-black/40 border-b border-white/5">
-      <div className="absolute top-4 bottom-10 left-4 right-4">
+      <button
+        ref={triggerRef}
+        type="button"
+        onClick={openViewer}
+        aria-label="Ampliar imagen"
+        className="absolute top-4 bottom-10 left-4 right-4 cursor-zoom-in"
+      >
         <img
           key={index}
           src={images[index]}
-          alt={alts[index] ?? `${title} ${index + 1}`}
+          alt={altText(index)}
+          style={{ viewTransitionName: open ? undefined : transitionName }}
           className="w-full h-full object-contain"
         />
-      </div>
+      </button>
       {images.length > 1 && (
         <>
           <button type="button" onClick={() => step(-1)} aria-label="Imagen anterior" className={`${navClass} left-3`}>
@@ -187,6 +261,7 @@ function ProjectGallery({ images, alts = [], title }) {
           </div>
         </>
       )}
+      {viewer}
     </div>
   );
 }
@@ -392,7 +467,7 @@ function App() {
           {projects.map((project, idx) => (
             <AnimatedSection key={idx} delay={idx * 0.15} className="col-span-1 md:col-span-2 lg:col-span-3 md:row-span-6">
               <article className="glass-card group flex flex-col h-full overflow-hidden">
-                <ProjectGallery images={project.images} alts={project.alts} title={project.title} />
+                <ProjectGallery images={project.images} alts={project.alts} title={project.title} id={idx} />
                 <div className="p-5 sm:p-6 flex flex-col gap-3 shrink-0">
                   <div className="flex flex-wrap gap-1.5">
                     {project.tech.map(t => (

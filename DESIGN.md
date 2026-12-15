@@ -148,6 +148,10 @@ Generous rounded geometry: panels at 2rem, controls at 0.75rem, avatars and the 
 ### Skill Icons
 - **Style:** monochrome-by-default icons tinted by their brand color (cyan for React, emerald for MongoDB, and so on). Labels hidden at rest on desktop and revealed on hover; always visible on touch screens, where hover does not exist. Uppercase 10px at white 50%.
 
+### Screenshot Viewer
+- **Use:** full-screen view of a project screenshot, opened from its card. The image morphs from the card into the dialog with a View Transition (0.5s, ease-out). Browsers without View Transitions open it without the morph; reduced-motion users get no morph.
+- **Behavior:** Escape closes, arrow keys step, focus returns to the card. Scroll is locked while open.
+
 ### Hero Name Highlight
 - **Use:** the owner's first name in the hero heading. Solid Indigo Pale (#a5b4fc), weight 700. No gradient; emphasis comes from color and weight.
 

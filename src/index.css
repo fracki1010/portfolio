@@ -43,3 +43,17 @@ body {
   background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #09090b 50%);
   background-attachment: fixed;
 }
+
+/* Screenshot viewer: the image morphs from its project card into the dialog. */
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
