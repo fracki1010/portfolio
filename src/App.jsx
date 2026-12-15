@@ -26,8 +26,7 @@ import mecaniqarVehiculo from "./assets/mecaniqar/vehiculo.webp";
 import mecaniqarClientes from "./assets/mecaniqar/clientes.png";
 import project2 from "./assets/project2.png";
 import { FaGithub, FaLinkedin, FaWhatsapp, FaReact, FaJava, FaJs, FaNodeJs, FaPython } from "react-icons/fa";
-import { SiExpress, SiMongodb, SiTypescript, SiExpo, SiNestjs } from "react-icons/si";
-import { TbBrandFlutter } from "react-icons/tb";
+import { SiExpress, SiMongodb, SiTypescript, SiExpo, SiNestjs, SiSpringboot, SiFastapi } from "react-icons/si";
 import { TailwindIcon } from "./components/TailwindIcon.jsx";
 import { ArrowUpRight, Bot, Brain, Briefcase, Database, Mail, MapPin } from "lucide-react";
 
@@ -91,7 +90,8 @@ const stack = [
   { Icon: SiExpress, label: "Express", color: "#c9c9d6" },
   { Icon: SiMongodb, label: "MongoDB", color: "#4fb27a" },
   { Icon: FaPython, label: "Python", color: "#4b8bbe" },
-  { Icon: TbBrandFlutter, label: "Flutter", color: "#54c5f8" },
+  { Icon: SiSpringboot, label: "Spring Boot", color: "#6db33f" },
+  { Icon: SiFastapi, label: "FastAPI", color: "#009688" },
   { Icon: FaJava, label: "Java", color: "#e76f00" },
   { Icon: FaJs, label: "JS", color: "#f7df1e" },
   { Icon: TailwindIcon, label: "Tailwind", color: null },
