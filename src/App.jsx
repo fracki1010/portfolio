@@ -246,7 +246,7 @@ function ProjectRow({ project, id }) {
               alt={altText(i)}
               loading="lazy"
               style={{ viewTransitionName: open === null && i === index ? transitionName : undefined }}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover/tile:scale-110 group-focus-visible/tile:scale-110"
             />
             <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 bg-black/80 text-left opacity-100 sm:opacity-0 sm:translate-y-2 sm:group-hover/tile:opacity-100 sm:group-hover/tile:translate-y-0 sm:group-focus-visible/tile:opacity-100 sm:group-focus-visible/tile:translate-y-0 transition-all duration-500">
               <p className="text-sm font-semibold text-white">{altText(i)}</p>
@@ -338,17 +338,34 @@ function App() {
             variants={itemVariants}
             className="glass-card col-span-1 md:col-span-4 lg:col-span-4 row-span-2 md:row-span-3 p-5 sm:p-8 md:p-10 flex flex-col md:flex-row items-center gap-6 md:gap-8"
           >
-            <motion.div 
-              className="relative group shrink-0"
+            <motion.div
+              className="shrink-0"
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
             >
-              <div className="absolute -inset-1 bg-indigo-500 rounded-full blur opacity-25 group-hover:opacity-60 transition duration-1000 group-hover:duration-200"></div>
-              <img
-                src={profile}
-                alt="Foto de Franco Galdame"
-                className="relative w-28 h-28 sm:w-36 sm:h-36 md:w-48 md:h-48 rounded-full object-cover border-2 border-white/10"
-              />
+              <div
+                onPointerMove={(e) => {
+                  const r = e.currentTarget.getBoundingClientRect();
+                  e.currentTarget.style.setProperty("--lx", `${((e.clientX - r.left) / r.width) * 100}%`);
+                  e.currentTarget.style.setProperty("--ly", `${((e.clientY - r.top) / r.height) * 100}%`);
+                }}
+                onPointerLeave={(e) => {
+                  e.currentTarget.style.setProperty("--lx", "50%");
+                  e.currentTarget.style.setProperty("--ly", "30%");
+                }}
+                className="relative w-28 h-28 sm:w-36 sm:h-36 md:w-48 md:h-48 rounded-2xl border border-[#c9d6d3] bg-white/70 p-2 overflow-hidden"
+              >
+                <img
+                  src={profile}
+                  alt="Foto de Franco Galdame"
+                  className="w-full h-full rounded-xl object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-2xl"
+                  style={{ background: "radial-gradient(circle at var(--lx, 50%) var(--ly, 30%), rgba(59,176,143,0.38), transparent 55%)" }}
+                />
+              </div>
             </motion.div>
             <div className="flex-1 space-y-3 md:space-y-4 text-center md:text-left">
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold">
