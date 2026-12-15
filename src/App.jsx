@@ -105,9 +105,9 @@ const steps = [
 ];
 
 const stats = [
-  { value: String(projects.length), label: "Proyectos destacados" },
+  { value: "13", label: "Proyectos" },
+  { value: "400+", label: "Usuarios reales" },
   { value: "2024", label: "Desarrollo propio desde" },
-  { value: "23", label: "Años" },
 ];
 
 const EMAIL = "franconicolasgaldame@gmail.com";
