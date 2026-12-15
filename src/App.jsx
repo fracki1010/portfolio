@@ -244,7 +244,7 @@ function App() {
           {/* --- ROW 1: HERO --- */}
           <motion.div 
             variants={itemVariants}
-            className="glass-card col-span-1 md:col-span-4 lg:col-span-4 row-span-2 md:row-span-2 p-5 sm:p-8 md:p-10 flex flex-col md:flex-row items-center gap-6 md:gap-8"
+            className="glass-card col-span-1 md:col-span-4 lg:col-span-4 row-span-2 md:row-span-3 p-5 sm:p-8 md:p-10 flex flex-col md:flex-row items-center gap-6 md:gap-8"
           >
             <motion.div 
               className="relative group shrink-0"
@@ -265,9 +265,17 @@ function App() {
               <p className="text-base sm:text-lg text-white/80 leading-relaxed font-light">
                 Soy <span className="text-white font-semibold">Técnico Superior en Desarrollo de Software</span> con proyectos propios desde 2024, algunos vendidos a clientes, y simulaciones de trabajo. A mis 23 años, viviendo en Mendoza, busco constantemente nuevos desafíos para crecer profesionalmente y contribuir con soluciones innovadoras.
               </p>
-              <div className="flex flex-wrap justify-center md:justify-start gap-4 text-sm text-white/50">
-                <span className="flex items-center gap-1"><MapPin className="w-4 h-4" /> Mendoza, AR</span>
-                <span className="flex items-center gap-1"><Briefcase className="w-4 h-4" /> Proyectos desde 2024</span>
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-3 pt-1">
+                <a
+                  href="mailto:franconicolasgaldame@gmail.com"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold shadow-lg shadow-indigo-600/20 transition-colors active:scale-95"
+                >
+                  <Mail className="w-4 h-4" /> Enviar un mail
+                </a>
+                <div className="flex flex-wrap justify-center md:justify-start gap-4 text-sm text-white/50">
+                  <span className="flex items-center gap-1"><MapPin className="w-4 h-4" /> Mendoza, AR</span>
+                  <span className="flex items-center gap-1"><Briefcase className="w-4 h-4" /> Proyectos desde 2024</span>
+                </div>
               </div>
             </div>
           </motion.div>
