@@ -28,7 +28,7 @@ import mecaniqarClientes from "./assets/mecaniqar/clientes.png";
 import project2 from "./assets/project2.png";
 import { motion, useInView, useMotionValueEvent, useScroll } from "framer-motion";
 import { 
-  FaLinkedin, FaReact, FaJava, FaJs, FaChevronRight, 
+  FaLinkedin, FaReact, FaJava, FaJs,
   FaNodeJs, FaGithub, FaPython 
 } from "react-icons/fa";
 import { 
@@ -283,7 +283,7 @@ function App() {
           {/* --- SKILLS --- */}
           <motion.div 
             variants={itemVariants}
-            className="glass-card col-span-1 md:col-span-2 lg:col-span-2 row-span-4 md:row-span-4 p-5 sm:p-8 flex flex-col gap-4 sm:gap-6 bg-indigo-500/5 group"
+            className="glass-card col-span-1 md:col-span-2 lg:col-span-2 row-span-4 md:row-span-5 p-5 sm:p-8 flex flex-col gap-4 sm:gap-6 bg-indigo-500/5 group"
           >
             <h3 className="text-lg sm:text-xl font-bold text-white/80 border-b border-white/5 pb-2">Tecnologías</h3>
             <div className="grid grid-cols-4 sm:grid-cols-3 gap-y-4 sm:gap-y-6 md:gap-y-10 gap-x-4 sm:gap-x-6 place-items-center grow py-2 sm:py-4">
@@ -390,7 +390,7 @@ function App() {
                 <div className="p-5 sm:p-6 flex flex-col gap-3 shrink-0">
                   <div className="flex flex-wrap gap-1.5">
                     {project.tech.map(t => (
-                      <span key={t} className="px-2 py-0.5 text-[9px] uppercase font-bold tracking-wider bg-indigo-500/20 rounded-md border border-white/10 text-indigo-300">
+                      <span key={t} className="px-2 py-0.5 text-[10px] uppercase font-bold tracking-wider bg-indigo-500/20 rounded-md border border-white/10 text-indigo-300">
                         {t}
                       </span>
                     ))}
