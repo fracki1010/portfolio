@@ -123,7 +123,7 @@ function Hero() {
         <h1 className="text-6xl font-bold leading-[0.9] tracking-tight sm:text-7xl lg:text-8xl">
           Hola, soy
           <br />
-          <span className="text-violet-300">Franco</span>
+          <span className="text-amber-300">Franco</span>
         </h1>
         <p className="max-w-xl text-lg leading-relaxed text-[#c9c9d6]">
           Soy <strong className="font-semibold text-white">Técnico Superior en Desarrollo de Software</strong> con proyectos propios desde 2024, algunos vendidos a clientes, y simulaciones de trabajo. A mis 23 años, viviendo en Mendoza, busco constantemente nuevos desafíos para crecer profesionalmente y contribuir con soluciones innovadoras.
@@ -135,7 +135,7 @@ function Hero() {
         <div className="flex flex-wrap items-center gap-3 pt-2">
           <a
             href={`mailto:${EMAIL}`}
-            className="inline-flex items-center gap-2 rounded-full bg-violet-300 px-6 py-3 text-sm font-semibold text-[#0b0b10] transition-colors hover:bg-white"
+            className="inline-flex items-center gap-2 rounded-full bg-amber-300 px-6 py-3 text-sm font-semibold text-[#0b0b10] transition-colors hover:bg-white"
           >
             <Mail className="h-4 w-4" /> Enviar un mail
           </a>
@@ -145,7 +145,7 @@ function Hero() {
             rel="noopener noreferrer"
             aria-label="GitHub"
             title="GitHub"
-            className="grid h-12 w-12 place-items-center rounded-full border border-white/15 text-[#c9c9d6] transition-colors hover:border-violet-300 hover:text-white"
+            className="grid h-12 w-12 place-items-center rounded-full border border-white/15 text-[#c9c9d6] transition-colors hover:border-amber-300 hover:text-white"
           >
             <FaGithub className="h-5 w-5" />
           </a>
@@ -155,7 +155,7 @@ function Hero() {
             rel="noopener noreferrer"
             aria-label="LinkedIn"
             title="LinkedIn"
-            className="grid h-12 w-12 place-items-center rounded-full border border-white/15 text-[#c9c9d6] transition-colors hover:border-violet-300 hover:text-white"
+            className="grid h-12 w-12 place-items-center rounded-full border border-white/15 text-[#c9c9d6] transition-colors hover:border-amber-300 hover:text-white"
           >
             <FaLinkedin className="h-5 w-5" />
           </a>
@@ -176,7 +176,7 @@ function Stats() {
       {stats.map((s) => (
         <div key={s.label} className="px-2 py-8 sm:px-6">
           <dt className="order-2 text-xs uppercase tracking-[0.2em] text-[#9a9aab]">{s.label}</dt>
-          <dd className="text-4xl font-bold text-violet-300 sm:text-6xl">{s.value}</dd>
+          <dd className="text-4xl font-bold text-amber-300 sm:text-6xl">{s.value}</dd>
         </div>
       ))}
     </dl>
@@ -186,7 +186,7 @@ function Stats() {
 function SectionTitle({ id, eyebrow, children }) {
   return (
     <div id={id} className="mb-12 space-y-3 scroll-mt-8">
-      <p className="text-xs uppercase tracking-[0.3em] text-violet-300/80">{eyebrow}</p>
+      <p className="text-xs uppercase tracking-[0.3em] text-amber-300/80">{eyebrow}</p>
       <h2 className="text-5xl font-bold tracking-tight sm:text-7xl">{children}</h2>
     </div>
   );
@@ -214,15 +214,15 @@ function Principles() {
       <div className="space-y-6">
         <p className="text-xs uppercase tracking-[0.3em] text-[#9a9aab]">Enfoque</p>
         <p className="text-3xl font-light leading-snug sm:text-4xl">
-          "Mi principal motivación es la <span className="font-medium text-violet-300">lógica</span> y la resolución de problemas técnicos."
+          "Mi principal motivación es la <span className="font-medium text-amber-300">lógica</span> y la resolución de problemas técnicos."
         </p>
       </div>
       <div className="space-y-6">
         <div className="flex items-center gap-3">
           <p className="text-xs uppercase tracking-[0.3em] text-[#9a9aab]">IA &amp; Automatización</p>
-          <Bot className="h-5 w-5 text-violet-300" />
-          <Brain className="h-4 w-4 text-violet-300/60" />
-          <Database className="h-4 w-4 text-violet-300/60" />
+          <Bot className="h-5 w-5 text-amber-300" />
+          <Brain className="h-4 w-4 text-amber-300/60" />
+          <Database className="h-4 w-4 text-amber-300/60" />
         </div>
         <p className="text-lg leading-relaxed text-[#c9c9d6]">
           Desarrollo de <strong className="font-semibold text-white">bots inteligentes</strong> integrados con <strong className="font-semibold text-white">IA</strong> y conexiones robustas a <strong className="font-semibold text-white">bases de datos</strong> para flujos de trabajo autónomos.
@@ -237,7 +237,7 @@ function ProjectEntry({ project, number }) {
   return (
     <article className="grid gap-8 border-t border-white/10 py-16 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-12">
       <div className="space-y-5 md:sticky md:top-12 md:self-start">
-        <p className="text-xs tracking-[0.3em] text-violet-300/80">N° {String(number).padStart(2, "0")}</p>
+        <p className="text-xs tracking-[0.3em] text-amber-300/80">N° {String(number).padStart(2, "0")}</p>
         <h3 className="text-4xl font-bold leading-none tracking-tight sm:text-5xl">{title}</h3>
         <p className="leading-relaxed text-[#c9c9d6]">{description}</p>
         <p className="text-sm text-[#9a9aab]">{tech.join(" · ")}</p>
@@ -246,7 +246,7 @@ function ProjectEntry({ project, number }) {
             href={link}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-violet-300 transition-colors hover:text-white"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-amber-300 transition-colors hover:text-white"
           >
             Ver proyecto <ArrowUpRight className="h-4 w-4" />
           </a>
@@ -286,8 +286,8 @@ function Process() {
       <SectionTitle eyebrow="Proceso">Cómo trabajo</SectionTitle>
       <ol className="grid gap-12 md:grid-cols-4 md:gap-8">
         {steps.map((step, i) => (
-          <li key={step.title} className="space-y-4 border-t border-violet-300/40 pt-6">
-            <span className="text-5xl font-light text-violet-300/70">{String(i + 1).padStart(2, "0")}</span>
+          <li key={step.title} className="space-y-4 border-t border-amber-300/40 pt-6">
+            <span className="text-5xl font-light text-amber-300/70">{String(i + 1).padStart(2, "0")}</span>
             <h3 className="text-lg font-semibold leading-snug">{step.title}</h3>
             <p className="text-sm font-light leading-relaxed text-[#9a9aab]">{step.text}</p>
           </li>
@@ -300,12 +300,12 @@ function Process() {
 function Contact() {
   return (
     <section id="contacto" className="border-t border-white/10 py-24">
-      <p className="mb-6 text-xs uppercase tracking-[0.3em] text-violet-300/80">Envíame un mail</p>
+      <p className="mb-6 text-xs uppercase tracking-[0.3em] text-amber-300/80">Envíame un mail</p>
       <h2 className="text-5xl font-bold tracking-tight sm:text-7xl">¿Tienes un proyecto?</h2>
       <p className="mt-6 max-w-xl text-lg text-[#9a9aab]">Hablemos sobre cómo puedo ayudarte a construir tu próxima plataforma.</p>
       <a
         href={`mailto:${EMAIL}`}
-        className="mt-10 inline-flex max-w-full items-center gap-3 break-all border-b border-violet-300/40 pb-2 text-xl font-medium text-violet-300 transition-colors hover:text-white sm:text-3xl"
+        className="mt-10 inline-flex max-w-full items-center gap-3 break-all border-b border-amber-300/40 pb-2 text-xl font-medium text-amber-300 transition-colors hover:text-white sm:text-3xl"
       >
         <Mail className="h-6 w-6 shrink-0" /> {EMAIL}
       </a>
@@ -315,7 +315,7 @@ function Contact() {
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#0b0b10] font-sans text-[#ececf3] antialiased selection:bg-violet-300/30">
+    <div className="min-h-screen bg-[#0b0b10] font-sans text-[#ececf3] antialiased selection:bg-amber-300/30">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-6 text-sm sm:px-8 lg:px-12">
         <a href="#inicio" className="whitespace-nowrap font-semibold tracking-tight">Franco Galdame</a>
         <div className="flex gap-5 whitespace-nowrap text-[#9a9aab] sm:gap-8">
