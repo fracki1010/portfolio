@@ -107,7 +107,8 @@ const steps = [
 const stats = [
   { value: "13", label: "Proyectos" },
   { value: "400+", label: "Usuarios reales" },
-  { value: "2024", label: "Desarrollo propio desde" },
+  { value: "7", label: "Proyectos pagados" },
+  { value: "8–14", label: "Meses por entrega" },
 ];
 
 const EMAIL = "franconicolasgaldame@gmail.com";
@@ -127,7 +128,7 @@ function Hero() {
           <span className="text-amber-300">Franco</span>
         </h1>
         <p className="max-w-xl text-lg leading-relaxed text-[#c9c9d6]">
-          <strong className="font-semibold text-white">Desarrollador de software matriculado</strong> con 6 años de experiencia. Con sistemas propios desde 2024, todos vendidos a clientes. Desarrollo <strong className="font-semibold text-white">backends, microservicios, bots con IA y sistemas de gestión</strong> publicados y en uso. Tengo 26 años y trabajo desde Mendoza, Argentina.
+          <strong className="font-semibold text-white">Desarrollador de software matriculado</strong> con 6 años de experiencia. Con 13 sistemas propios desde 2024, 7 de ellos vendidos a clientes. Desarrollo <strong className="font-semibold text-white">backends, microservicios, bots con IA y sistemas de gestión</strong> publicados y en uso. Tengo 26 años y trabajo desde Mendoza, Argentina.
         </p>
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-[#9a9aab]">
           <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4" />Mendoza, AR</span>
@@ -183,7 +184,7 @@ function Hero() {
 
 function Stats() {
   return (
-    <dl className="grid grid-cols-3 border-y border-white/10">
+    <dl className="grid grid-cols-2 border-y border-white/10 sm:grid-cols-4">
       {stats.map((s) => (
         <div key={s.label} className="px-2 py-8 sm:px-6">
           <dt className="order-2 text-xs uppercase tracking-[0.2em] text-[#9a9aab]">{s.label}</dt>
