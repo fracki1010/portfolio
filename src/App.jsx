@@ -272,6 +272,18 @@ function ProjectWall({ projects }) {
   return (
     <div className="max-w-7xl mx-auto w-full mt-8 sm:mt-16 px-2">
       <AnimatedSection>
+        <div className="grid grid-cols-3 gap-3 sm:gap-4 mb-12 sm:mb-16">
+          {[
+            { value: String(projects.length), label: "Proyectos destacados" },
+            { value: "2024", label: "Desarrollo propio desde" },
+            { value: "23", label: "Años" },
+          ].map((stat) => (
+            <div key={stat.label} className="border border-[#a58bff]/60 rounded-xl p-4 sm:p-6">
+              <p className="text-3xl sm:text-5xl font-bold text-[#c4b5ff]">{stat.value}</p>
+              <p className="mt-2 text-[10px] sm:text-xs uppercase tracking-widest text-white/60">{stat.label}</p>
+            </div>
+          ))}
+        </div>
         <h2 className="text-5xl sm:text-7xl font-bold tracking-tight mb-12 sm:mb-20">
           Proyectos <span className="text-white/20 font-light">Destacados</span>
         </h2>
