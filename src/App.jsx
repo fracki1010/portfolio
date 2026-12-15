@@ -138,20 +138,27 @@ const projects = [
 
 function ProjectGallery({ images, title }) {
   const [index, setIndex] = useState(0);
-  if (images.length === 0) return null;
+
+  if (images.length === 0) {
+    return (
+      <div className="relative flex-1 min-h-[16rem] flex items-center justify-center bg-white/[0.02] border-b border-white/5">
+        <Code2 className="w-10 h-10 text-white/10" />
+      </div>
+    );
+  }
 
   const step = (delta) => setIndex((i) => (i + delta + images.length) % images.length);
-  const navClass = "absolute top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-black/40 backdrop-blur-md border border-white/10 text-white/80 hover:text-white hover:bg-black/60 transition-all md:opacity-0 md:group-hover:opacity-100";
+  const navClass = "absolute top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-white/80 hover:text-white hover:bg-black/70 transition-colors";
 
   return (
-    <>
-      <div className="absolute inset-0 z-0">
+    <div className="relative flex-1 h-[32rem] md:h-auto min-h-[16rem] bg-black/40 border-b border-white/5">
+      <div className="absolute top-4 bottom-10 left-4 right-4">
         <img
+          key={index}
           src={images[index]}
           alt={`${title} ${index + 1}`}
-          className="w-full h-full object-cover opacity-30 group-hover:opacity-40 transition-all duration-700 grayscale group-hover:grayscale-0 scale-110 group-hover:scale-100"
+          className="w-full h-full object-contain"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#09090b] via-[#09090b]/60 to-transparent" />
       </div>
       {images.length > 1 && (
         <>
@@ -161,7 +168,7 @@ function ProjectGallery({ images, title }) {
           <button type="button" onClick={() => step(1)} aria-label="Imagen siguiente" className={`${navClass} right-3`}>
             <ChevronRight className="w-4 h-4" />
           </button>
-          <div className="absolute top-4 right-4 z-20 flex gap-1.5">
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex gap-1.5">
             {images.map((_, i) => (
               <button
                 key={i}
@@ -174,7 +181,7 @@ function ProjectGallery({ images, title }) {
           </div>
         </>
       )}
-    </>
+    </div>
   );
 }
 
@@ -369,37 +376,31 @@ function App() {
 
           {/* --- PROJECTS --- */}
           {projects.map((project, idx) => (
-            <AnimatedSection key={idx} delay={idx * 0.15} className={`col-span-1 md:row-span-3 ${idx === projects.length - 1 && projects.length % 2 === 1 ? "md:col-span-4 lg:col-span-6" : "md:col-span-2 lg:col-span-3"}`}>
-              <div className="glass-card relative group overflow-hidden h-full min-h-[22rem]">
+            <AnimatedSection key={idx} delay={idx * 0.15} className="col-span-1 md:col-span-2 lg:col-span-3 md:row-span-6">
+              <article className="glass-card group flex flex-col h-full overflow-hidden">
                 <ProjectGallery images={project.images} title={project.title} />
-                
-                <div className="absolute inset-0 z-10 p-5 sm:p-8 flex flex-col justify-end gap-3">
-                  {/* Tech tags - always visible on mobile, slide on desktop */}
-                  <div className="flex flex-wrap gap-1.5 md:translate-y-4 md:group-hover:translate-y-0 transition-transform duration-500">
+                <div className="p-5 sm:p-6 flex flex-col gap-3 shrink-0">
+                  <div className="flex flex-wrap gap-1.5">
                     {project.tech.map(t => (
-                      <span key={t} className="px-2 py-0.5 text-[9px] uppercase font-bold tracking-wider bg-indigo-500/20 backdrop-blur-md rounded-md border border-white/10 text-indigo-300">
+                      <span key={t} className="px-2 py-0.5 text-[9px] uppercase font-bold tracking-wider bg-indigo-500/20 rounded-md border border-white/10 text-indigo-300">
                         {t}
                       </span>
                     ))}
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold group-hover:text-indigo-300 transition-colors uppercase tracking-tight">{project.title}</h3>
-                  {/* Description - always visible on mobile, hover reveal on desktop */}
-                  <p className="text-white/50 text-xs line-clamp-2 md:opacity-0 md:group-hover:opacity-100 transition-all duration-500 delay-100 md:transform md:translate-y-2 md:group-hover:translate-y-0">
-                    {project.description}
-                  </p>
-                  {/* Button - always visible on mobile, hover reveal on desktop */}
+                  <p className="text-white/60 text-sm leading-relaxed">{project.description}</p>
                   {project.link && (
                     <a
-                    href={project.link} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="mt-2 md:mt-4 px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-bold uppercase tracking-widest rounded-xl flex items-center justify-center gap-2 w-max md:opacity-0 md:group-hover:opacity-100 transition-all duration-500 delay-200 md:transform md:translate-y-4 md:group-hover:translate-y-0 shadow-lg shadow-indigo-600/20 active:scale-95"
-                  >
-                    Ver Proyecto <ExternalLink className="w-3 h-3" />
-                  </a>
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1 px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-bold uppercase tracking-widest rounded-xl flex items-center justify-center gap-2 w-max transition-colors shadow-lg shadow-indigo-600/20 active:scale-95"
+                    >
+                      Ver Proyecto <ExternalLink className="w-3 h-3" />
+                    </a>
                   )}
                 </div>
-              </div>
+              </article>
             </AnimatedSection>
           ))}
 
