@@ -11,6 +11,11 @@ import padelClientes from "./assets/padel-proactive/clientes.png";
 import padelConfiguracion from "./assets/padel-proactive/configuracion.png";
 import padelSenas from "./assets/padel-proactive/senas-pagos.png";
 import padelTorneo from "./assets/padel-proactive/torneo-detalle.png";
+import fintResumen from "./assets/fint-suite/resumen.webp";
+import fintCatalogo from "./assets/fint-suite/catalogo-articulos.png";
+import fintOrdenes from "./assets/fint-suite/ordenes-compra.webp";
+import fintMovimientos from "./assets/fint-suite/movimientos.png";
+import fintMenu from "./assets/fint-suite/menu.png";
 import project2 from "./assets/project2.png";
 import { motion, useInView, useMotionValueEvent, useScroll } from "framer-motion";
 import { 
@@ -98,6 +103,13 @@ const projects = [
     images: [project2],
     tech: ["React", "Firebase", "Typescript", "Node.js", "MongoDB", "Tailwind"],
     link: "#"
+  },
+  {
+    title: "Fint Suite",
+    description: "Plataforma de gestión comercial y financiera con compras, ventas, stock, tesorería y cuentas corrientes, con bot de WhatsApp y IA.",
+    images: [fintResumen, fintCatalogo, fintOrdenes, fintMovimientos, fintMenu],
+    tech: ["React", "TypeScript", "Vite", "Tailwind", "Node.js", "Express", "MongoDB", "Capacitor"],
+    link: "https://fint-guard.web.app/"
   }
 ];
 
