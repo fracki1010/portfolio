@@ -96,6 +96,7 @@ const projects = [
     title: "Padel Proactive",
     description: "Plataforma de turnos para una cancha de pádel con chatbot de WhatsApp. El backend API y el worker de WhatsApp son servicios separados, comunicados por colas en Redis.",
     images: [padelCalendario, padelPanel, padelSenas, padelConfiguracion, padelClientes, padelTorneo],
+    alts: ["Calendario de turnos de Padel Proactive", "Panel de turnos del día de Padel Proactive", "Pantalla de señas y pagos de Padel Proactive", "Configuración de WhatsApp de Padel Proactive", "Gestión de clientes de Padel Proactive", "Detalle de un torneo en Padel Proactive"],
     tech: ["React", "Express", "MongoDB", "Redis", "BullMQ", "Docker", "IA"],
     link: null
   },
@@ -103,6 +104,7 @@ const projects = [
     title: "Gimnasio Corpore Sano",
     description: "Plataforma de gestión de gimnasio con control de usuarios, pagos, deudas y horarios, con un chatbot con ia.",
     images: [corporeSanoDashboard, corporeSanoPagos, corporeSanoClientes, corporeSanoPerfil, corporeSanoConfiguracion],
+    alts: ["Dashboard del gimnasio Corpore Sano", "Pagos del gimnasio Corpore Sano", "Listado de clientes de Corpore Sano", "Perfil de cliente en Corpore Sano", "Configuración de Corpore Sano"],
     tech: ["React", "Tailwind", "Node.js", "IA", "MongoDB", "Typescript", "Firebase"],
     link: "https://corporesano-app.web.app/clients"
   },
@@ -110,6 +112,7 @@ const projects = [
     title: "Click Market",
     description: "App móvil para compra de productos en supermercados.",
     images: [project2],
+    alts: ["Catálogo de productos de Click Market"],
     tech: ["React", "Firebase", "Typescript", "Node.js", "MongoDB", "Tailwind"],
     link: "#"
   },
@@ -117,6 +120,7 @@ const projects = [
     title: "Fint Suite",
     description: "Plataforma de gestión comercial y financiera con compras, ventas, stock, tesorería y cuentas corrientes, con bot de WhatsApp y IA.",
     images: [fintResumen, fintCatalogo, fintOrdenes, fintMovimientos, fintMenu],
+    alts: ["Resumen comercial de Fint Suite", "Catálogo de artículos de Fint Suite", "Órdenes de compra en Fint Suite", "Movimientos de stock en Fint Suite", "Menú de navegación de Fint Suite"],
     tech: ["React", "TypeScript", "Vite", "Tailwind", "Node.js", "Express", "MongoDB", "Capacitor"],
     link: "https://fint-guard.web.app/"
   },
@@ -124,6 +128,7 @@ const projects = [
     title: "Padexa Gestión",
     description: "Gestión de un club de pádel: turnos por cancha y fecha, división de pagos por pareja, cantina, inventario con alertas de stock bajo, cajas y deudas de jugadores.",
     images: [padexaTurnos, padexaDetalle, padexaJugadores, padexaInventario, padexaCajas],
+    alts: ["Turnos del día en Padexa Gestión", "Detalle de un turno en Padexa Gestión", "Jugadores con deudas en Padexa Gestión", "Inventario en Padexa Gestión", "Cajas en Padexa Gestión"],
     tech: ["React", "Vite", "Zustand", "React Query", "Firebase", "Express", "MongoDB", "PWA"],
     link: "https://padexa-gestion.web.app/"
   },
@@ -131,12 +136,13 @@ const projects = [
     title: "Mecaniqar",
     description: "Gestión de taller mecánico: órdenes de trabajo con diagnóstico y estado, clientes con sus vehículos y fotos de cada auto.",
     images: [mecaniqarPanel, mecaniqarOrdenes, mecaniqarVehiculo, mecaniqarClientes],
+    alts: ["Panel del taller en Mecaniqar", "Órdenes de trabajo en Mecaniqar", "Ficha de vehículo en Mecaniqar", "Clientes en Mecaniqar"],
     tech: ["React", "TypeScript", "Vite", "Tailwind", "Zustand", "React Query", "Express", "MongoDB"],
     link: "https://mecaniqar.web.app/"
   }
 ];
 
-function ProjectGallery({ images, title }) {
+function ProjectGallery({ images, alts = [], title }) {
   const [index, setIndex] = useState(0);
 
   if (images.length === 0) {
@@ -156,7 +162,7 @@ function ProjectGallery({ images, title }) {
         <img
           key={index}
           src={images[index]}
-          alt={`${title} ${index + 1}`}
+          alt={alts[index] ?? `${title} ${index + 1}`}
           className="w-full h-full object-contain"
         />
       </div>
@@ -195,7 +201,7 @@ function SkillIcon({ icon: Icon, label, color, index = 0 }) {
       transition={{ delay: index * 0.05 }}
     >
       <Icon className={`w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 ${color} group-hover:scale-110 transition-transform group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.2)]`} />
-      <span className="text-[10px] text-white/50 opacity-0 group-hover:opacity-100 transition-opacity uppercase tracking-widest">{label}</span>
+      <span className="text-[10px] text-white/50 md:opacity-0 md:group-hover:opacity-100 transition-opacity uppercase tracking-widest">{label}</span>
     </motion.div>
   );
 }
@@ -254,7 +260,7 @@ function App() {
               <div className="absolute -inset-1 bg-indigo-500 rounded-full blur opacity-25 group-hover:opacity-60 transition duration-1000 group-hover:duration-200"></div>
               <img
                 src={profile}
-                alt="profile"
+                alt="Foto de Franco Galdame"
                 className="relative w-28 h-28 sm:w-36 sm:h-36 md:w-48 md:h-48 rounded-full object-cover border-2 border-white/10"
               />
             </motion.div>
@@ -306,7 +312,7 @@ function App() {
                 transition={{ delay: 11 * 0.05 }}
               >
                 <TailwindIcon className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 group-hover:scale-110 transition-transform" />
-                <span className="text-[10px] text-white/40 opacity-0 group-hover:opacity-100 transition-opacity uppercase tracking-tighter">Tailwind</span>
+                <span className="text-[10px] text-white/40 md:opacity-0 md:group-hover:opacity-100 transition-opacity uppercase tracking-tighter">Tailwind</span>
               </motion.div>
             </div>
           </motion.div>
@@ -330,11 +336,11 @@ function App() {
             variants={itemVariants}
             className="glass-card col-span-1 md:col-span-1 lg:col-span-1 row-span-1 p-4 flex items-center justify-around bg-white/[0.02]"
           >
-            <a href="https://github.com/fracki1010" target="_blank" rel="noopener noreferrer" className="p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors group">
+            <a href="https://github.com/fracki1010" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" className="p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors group">
               <FaGithub className="w-6 h-6 group-hover:scale-110 transition-transform" />
             </a>
             <div className="w-px h-8 bg-white/10" />
-            <a href="https://www.linkedin.com/in/franco-nicolas-galdame" target="_blank" rel="noopener noreferrer" className="p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors group">
+            <a href="https://www.linkedin.com/in/franco-nicolas-galdame" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" className="p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors group">
               <FaLinkedin className="w-6 h-6 group-hover:scale-110 transition-transform text-blue-400" />
             </a>
           </motion.div>
@@ -386,7 +392,7 @@ function App() {
           {projects.map((project, idx) => (
             <AnimatedSection key={idx} delay={idx * 0.15} className="col-span-1 md:col-span-2 lg:col-span-3 md:row-span-6">
               <article className="glass-card group flex flex-col h-full overflow-hidden">
-                <ProjectGallery images={project.images} title={project.title} />
+                <ProjectGallery images={project.images} alts={project.alts} title={project.title} />
                 <div className="p-5 sm:p-6 flex flex-col gap-3 shrink-0">
                   <div className="flex flex-wrap gap-1.5">
                     {project.tech.map(t => (

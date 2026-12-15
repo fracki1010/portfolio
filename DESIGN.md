@@ -146,7 +146,7 @@ Generous rounded geometry: panels at 2rem, controls at 0.75rem, avatars and the 
 - **Focus:** not explicitly styled in the current implementation (open issue, see Do's and Don'ts).
 
 ### Skill Icons
-- **Style:** monochrome-by-default icons tinted by their brand color (cyan for React, emerald for MongoDB, and so on). Labels hidden at rest and revealed on hover in uppercase 10px at white 50%.
+- **Style:** monochrome-by-default icons tinted by their brand color (cyan for React, emerald for MongoDB, and so on). Labels hidden at rest on desktop and revealed on hover; always visible on touch screens, where hover does not exist. Uppercase 10px at white 50%.
 
 ### Hero Name Highlight
 - **Use:** the owner's first name in the hero heading. Solid Indigo Pale (#a5b4fc), weight 700. No gradient; emphasis comes from color and weight.
