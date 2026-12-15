@@ -126,7 +126,7 @@ function Hero() {
           <span className="text-amber-300">Franco</span>
         </h1>
         <p className="max-w-xl text-lg leading-relaxed text-[#c9c9d6]">
-          Desarrollador de software. <strong className="font-semibold text-white">Técnico Superior en Desarrollo de Software</strong>, con sistemas propios desde 2024, todos vendidos a clientes. Desarrollo <strong className="font-semibold text-white">backends, bots con IA y sistemas de gestión</strong> publicados y en uso. Tengo 26 años y trabajo desde Mendoza, Argentina.
+          <strong className="font-semibold text-white">Desarrollador de software matriculado</strong> con 6 años de experiencia. Con sistemas propios desde 2024, todos vendidos a clientes. Desarrollo <strong className="font-semibold text-white">backends, microservicios, bots con IA y sistemas de gestión</strong> publicados y en uso. Tengo 26 años y trabajo desde Mendoza, Argentina.
         </p>
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-[#9a9aab]">
           <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4" />Mendoza, AR</span>
