@@ -493,6 +493,38 @@ function App() {
             </AnimatedSection>
           ))}
 
+          {/* --- PROCESS --- */}
+          <AnimatedSection className="col-span-1 md:col-span-4 lg:col-span-6 mt-8 sm:mt-12 mb-2 px-2">
+            <div className="flex items-end gap-3">
+              <Briefcase className="w-5 h-5 sm:w-6 sm:h-6 text-indigo-400" />
+              <h2 className="text-2xl sm:text-3xl font-bold">Cómo <span className="text-white/20 font-light">trabajo</span></h2>
+            </div>
+          </AnimatedSection>
+          <AnimatedSection className="col-span-1 md:col-span-4 lg:col-span-6">
+            <div className="glass-card grid grid-cols-1 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-white/10">
+              <div className="p-5 sm:p-6 flex flex-col gap-2">
+                <span className="text-xs font-bold text-indigo-400 tracking-widest">01</span>
+                <h3 className="text-base font-semibold text-white/90">Primero el modelo, después las pantallas</h3>
+                <p className="text-sm text-white/60 font-light leading-relaxed">Defino entidades y reglas de negocio (turnos, pagos, stock) antes de diseñar la interfaz.</p>
+              </div>
+              <div className="p-5 sm:p-6 flex flex-col gap-2">
+                <span className="text-xs font-bold text-indigo-400 tracking-widest">02</span>
+                <h3 className="text-base font-semibold text-white/90">Procesos pesados fuera de la API</h3>
+                <p className="text-sm text-white/60 font-light leading-relaxed">Separo el trabajo lento en colas con Redis y BullMQ, para que la API responda rápido.</p>
+              </div>
+              <div className="p-5 sm:p-6 flex flex-col gap-2">
+                <span className="text-xs font-bold text-indigo-400 tracking-widest">03</span>
+                <h3 className="text-base font-semibold text-white/90">Una base, varias plataformas</h3>
+                <p className="text-sm text-white/60 font-light leading-relaxed">Web, PWA y app móvil construidas sobre el mismo código base.</p>
+              </div>
+              <div className="p-5 sm:p-6 flex flex-col gap-2">
+                <span className="text-xs font-bold text-indigo-400 tracking-widest">04</span>
+                <h3 className="text-base font-semibold text-white/90">Pruebas con datos reales</h3>
+                <p className="text-sm text-white/60 font-light leading-relaxed">Valido cada flujo con datos parecidos a los del cliente antes de entregar.</p>
+              </div>
+            </div>
+          </AnimatedSection>
+
           {/* --- CONTACT CTA --- */}
           <AnimatedSection className="col-span-1 md:col-span-4 lg:col-span-6 mt-4">
             <div className="glass-card p-5 sm:p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 bg-gradient-to-br from-indigo-500/10 to-transparent border-indigo-500/20">
