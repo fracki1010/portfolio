@@ -16,6 +16,11 @@ import fintCatalogo from "./assets/fint-suite/catalogo-articulos.png";
 import fintOrdenes from "./assets/fint-suite/ordenes-compra.webp";
 import fintMovimientos from "./assets/fint-suite/movimientos.png";
 import fintMenu from "./assets/fint-suite/menu.png";
+import padexaTurnos from "./assets/padexa-gestion/turnos.png";
+import padexaDetalle from "./assets/padexa-gestion/detalle-turno.png";
+import padexaJugadores from "./assets/padexa-gestion/jugadores.png";
+import padexaInventario from "./assets/padexa-gestion/inventario.png";
+import padexaCajas from "./assets/padexa-gestion/cajas.png";
 import project2 from "./assets/project2.png";
 import { motion, useInView, useMotionValueEvent, useScroll } from "framer-motion";
 import { 
@@ -110,6 +115,13 @@ const projects = [
     images: [fintResumen, fintCatalogo, fintOrdenes, fintMovimientos, fintMenu],
     tech: ["React", "TypeScript", "Vite", "Tailwind", "Node.js", "Express", "MongoDB", "Capacitor"],
     link: "https://fint-guard.web.app/"
+  },
+  {
+    title: "Padexa Gestión",
+    description: "Gestión de un club de pádel: turnos por cancha y fecha, división de pagos por pareja, cantina, inventario con alertas de stock bajo, cajas y deudas de jugadores.",
+    images: [padexaTurnos, padexaDetalle, padexaJugadores, padexaInventario, padexaCajas],
+    tech: ["React", "Vite", "Zustand", "React Query", "Firebase", "Express", "MongoDB", "PWA"],
+    link: "https://padexa-gestion.web.app/"
   }
 ];
 
