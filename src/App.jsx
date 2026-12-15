@@ -21,6 +21,10 @@ import padexaDetalle from "./assets/padexa-gestion/detalle-turno.png";
 import padexaJugadores from "./assets/padexa-gestion/jugadores.png";
 import padexaInventario from "./assets/padexa-gestion/inventario.png";
 import padexaCajas from "./assets/padexa-gestion/cajas.png";
+import mecaniqarPanel from "./assets/mecaniqar/panel.png";
+import mecaniqarOrdenes from "./assets/mecaniqar/ordenes.png";
+import mecaniqarVehiculo from "./assets/mecaniqar/vehiculo.webp";
+import mecaniqarClientes from "./assets/mecaniqar/clientes.png";
 import project2 from "./assets/project2.png";
 import { motion, useInView, useMotionValueEvent, useScroll } from "framer-motion";
 import { 
@@ -122,6 +126,13 @@ const projects = [
     images: [padexaTurnos, padexaDetalle, padexaJugadores, padexaInventario, padexaCajas],
     tech: ["React", "Vite", "Zustand", "React Query", "Firebase", "Express", "MongoDB", "PWA"],
     link: "https://padexa-gestion.web.app/"
+  },
+  {
+    title: "Mecaniqar",
+    description: "Gestión de taller mecánico: órdenes de trabajo con diagnóstico y estado, clientes con sus vehículos y fotos de cada auto.",
+    images: [mecaniqarPanel, mecaniqarOrdenes, mecaniqarVehiculo, mecaniqarClientes],
+    tech: ["React", "TypeScript", "Vite", "Tailwind", "Zustand", "React Query", "Express", "MongoDB"],
+    link: "https://mecaniqar.web.app/"
   }
 ];
 
