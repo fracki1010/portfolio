@@ -345,7 +345,7 @@ function Contact() {
       <div className="mt-10 flex flex-col items-start gap-6">
         <a
           href={`mailto:${EMAIL}`}
-          className="inline-flex max-w-full items-center gap-3 break-all border-b border-amber-300/40 pb-2 text-xl font-medium text-amber-300 transition-colors hover:text-white sm:text-3xl"
+          className="inline-flex max-w-full items-center gap-3 break-all border-b border-amber-300/40 pb-2 text-base font-medium text-amber-300 transition-colors hover:text-white sm:text-3xl"
         >
           <Mail className="h-6 w-6 shrink-0" /> {EMAIL}
         </a>
