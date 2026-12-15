@@ -143,30 +143,37 @@ const projects = [
   }
 ];
 
-function ProjectGallery({ images, alts = [], title, id }) {
+function ProjectRow({ project, id }) {
+  const { images, alts = [], title, description, tech, link } = project;
   const [index, setIndex] = useState(0);
-  const [open, setOpen] = useState(false);
-  const triggerRef = useRef(null);
+  const [open, setOpen] = useState(null);
+  const tileRefs = useRef([]);
   const transitionName = `project-shot-${id}`;
+  const altText = (i) => alts[i] ?? `${title} ${i + 1}`;
+  const step = (delta) => setIndex((i) => (i + delta + images.length) % images.length);
 
-  const openViewer = () => {
-    if (!document.startViewTransition) return setOpen(true);
-    document.startViewTransition(() => flushSync(() => setOpen(true)));
+  const runTransition = (fn) => {
+    if (!document.startViewTransition) return fn();
+    document.startViewTransition(fn);
   };
 
-  const closeViewer = () => {
-    const close = () => {
-      flushSync(() => setOpen(false));
-      triggerRef.current?.focus();
-    };
-    if (!document.startViewTransition) return close();
-    document.startViewTransition(close);
+  const openAt = (i) => {
+    flushSync(() => setIndex(i));
+    runTransition(() => flushSync(() => setOpen(i)));
+  };
+
+  const close = () => {
+    const i = open;
+    runTransition(() => {
+      flushSync(() => setOpen(null));
+      tileRefs.current[i]?.focus();
+    });
   };
 
   useEffect(() => {
-    if (!open) return;
+    if (open === null) return;
     const onKey = (e) => {
-      if (e.key === "Escape") closeViewer();
+      if (e.key === "Escape") close();
       if (e.key === "ArrowLeft") step(-1);
       if (e.key === "ArrowRight") step(1);
     };
@@ -178,26 +185,17 @@ function ProjectGallery({ images, alts = [], title, id }) {
     };
   });
 
-  if (images.length === 0) {
-    return (
-      <div className="relative flex-1 min-h-[16rem] flex items-center justify-center bg-white/[0.02] border-b border-white/5">
-        <Code2 className="w-10 h-10 text-white/10" />
-      </div>
-    );
-  }
+  if (images.length === 0) return null;
 
-  const step = (delta) => setIndex((i) => (i + delta + images.length) % images.length);
   const navClass = "absolute top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-white/80 hover:text-white hover:bg-black/70 transition-colors";
-  const iconClass = "absolute z-10 p-2 rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-white/80 hover:text-white hover:bg-black/70 transition-colors";
-  const altText = (i) => alts[i] ?? `${title} ${i + 1}`;
 
-  const viewer = open && createPortal(
+  const viewer = open !== null && createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label={`${title}, galería ampliada`}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 sm:p-10"
-      onClick={(e) => { if (e.target === e.currentTarget) closeViewer(); }}
+      onClick={(e) => { if (e.target === e.currentTarget) close(); }}
     >
       <img
         key={index}
@@ -206,7 +204,7 @@ function ProjectGallery({ images, alts = [], title, id }) {
         style={{ viewTransitionName: transitionName }}
         className="max-w-full max-h-full object-contain"
       />
-      <button type="button" autoFocus onClick={closeViewer} aria-label="Cerrar galería" className={`${iconClass} top-4 right-4`}>
+      <button type="button" autoFocus onClick={close} aria-label="Cerrar galería" className="absolute top-4 right-4 z-10 p-2 rounded-full bg-black/50 border border-white/10 text-white/80 hover:text-white hover:bg-black/70 transition-colors">
         <X className="w-4 h-4" />
       </button>
       {images.length > 1 && (
@@ -224,45 +222,58 @@ function ProjectGallery({ images, alts = [], title, id }) {
   );
 
   return (
-    <div className="relative flex-1 h-[32rem] md:h-auto min-h-[16rem] bg-black/40 border-b border-white/5">
-      <button
-        ref={triggerRef}
-        type="button"
-        onClick={openViewer}
-        aria-label="Ampliar imagen"
-        className="absolute top-4 bottom-10 left-4 right-4 cursor-zoom-in"
-      >
-        <img
-          key={index}
-          src={images[index]}
-          alt={altText(index)}
-          style={{ viewTransitionName: open ? undefined : transitionName }}
-          className="w-full h-full object-contain"
-        />
-      </button>
-      {images.length > 1 && (
-        <>
-          <button type="button" onClick={() => step(-1)} aria-label="Imagen anterior" className={`${navClass} left-3`}>
-            <ChevronLeft className="w-4 h-4" />
+    <div className="space-y-3 transition-opacity duration-500 group-hover/wall:opacity-40 group-hover/wall:hover:opacity-100">
+      <div className="flex items-baseline justify-between gap-4 px-1">
+        <h3 className="text-lg sm:text-xl font-semibold text-white/90">{title}</h3>
+        {link && link !== "#" && (
+          <a href={link} target="_blank" rel="noopener noreferrer" className="shrink-0 inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-indigo-400 hover:text-indigo-300 transition-colors">
+            Ver proyecto <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+        )}
+      </div>
+      <div className="flex gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory pb-3 [scrollbar-width:thin]">
+        {images.map((src, i) => (
+          <button
+            key={i}
+            ref={(el) => { tileRefs.current[i] = el; }}
+            type="button"
+            onClick={() => openAt(i)}
+            aria-label={`Ampliar ${altText(i)}`}
+            className="group/tile relative shrink-0 snap-start w-[18rem] sm:w-[24rem] aspect-[16/10] rounded-xl overflow-hidden border border-white/10 bg-black/40 cursor-zoom-in transition-transform duration-500 ease-out hover:scale-[1.03] focus-visible:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400 focus-visible:outline-offset-2"
+          >
+            <img
+              src={src}
+              alt={altText(i)}
+              loading="lazy"
+              style={{ viewTransitionName: open === null && i === index ? transitionName : undefined }}
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 bg-black/80 text-left opacity-100 sm:opacity-0 sm:translate-y-2 sm:group-hover/tile:opacity-100 sm:group-hover/tile:translate-y-0 sm:group-focus-visible/tile:opacity-100 sm:group-focus-visible/tile:translate-y-0 transition-all duration-500">
+              <p className="text-sm font-semibold text-white">{altText(i)}</p>
+              <p className="text-xs text-white/70 font-light line-clamp-2">{description}</p>
+              <p className="mt-1.5 text-[10px] uppercase tracking-widest text-indigo-300">{tech.slice(0, 3).join(" · ")}</p>
+            </div>
           </button>
-          <button type="button" onClick={() => step(1)} aria-label="Imagen siguiente" className={`${navClass} right-3`}>
-            <ChevronRight className="w-4 h-4" />
-          </button>
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex gap-1.5">
-            {images.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => setIndex(i)}
-                aria-label={`Ver imagen ${i + 1}`}
-                className={`h-1.5 rounded-full transition-all ${i === index ? "w-4 bg-indigo-400" : "w-1.5 bg-white/30 hover:bg-white/60"}`}
-              />
-            ))}
-          </div>
-        </>
-      )}
+        ))}
+      </div>
       {viewer}
     </div>
+  );
+}
+
+function ProjectWall({ projects }) {
+  return (
+    <AnimatedSection className="max-w-7xl mx-auto w-full mt-8 sm:mt-12 px-2">
+      <div className="flex items-end gap-3 mb-6 px-1">
+        <Code2 className="w-5 h-5 sm:w-6 sm:h-6 text-indigo-400" />
+        <h2 className="text-2xl sm:text-3xl font-bold">Proyectos <span className="text-white/20 font-light">Destacados</span></h2>
+      </div>
+      <div className="group/wall space-y-10 sm:space-y-12">
+        {projects.map((project, idx) => (
+          <ProjectRow key={idx} project={project} id={idx} />
+        ))}
+      </div>
+    </AnimatedSection>
   );
 }
 
@@ -455,44 +466,16 @@ function App() {
             </div>
           </motion.div>
 
-          {/* --- PROJECTS TITLE --- */}
-          <AnimatedSection className="col-span-1 md:col-span-4 lg:col-span-6 mt-8 sm:mt-12 mb-2 px-2">
-            <div className="flex items-end gap-3">
-              <Code2 className="w-5 h-5 sm:w-6 sm:h-6 text-indigo-400" />
-              <h2 className="text-2xl sm:text-3xl font-bold">Proyectos <span className="text-white/20 font-light">Destacados</span></h2>
-            </div>
-          </AnimatedSection>
+        </motion.div>
 
-          {/* --- PROJECTS --- */}
-          {projects.map((project, idx) => (
-            <AnimatedSection key={idx} delay={idx * 0.15} className="col-span-1 md:col-span-2 lg:col-span-3 md:row-span-6">
-              <article className="glass-card group flex flex-col h-full overflow-hidden">
-                <ProjectGallery images={project.images} alts={project.alts} title={project.title} id={idx} />
-                <div className="p-5 sm:p-6 flex flex-col gap-3 shrink-0">
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.tech.map(t => (
-                      <span key={t} className="px-2 py-0.5 text-[10px] uppercase font-bold tracking-wider bg-indigo-500/20 rounded-md border border-white/10 text-indigo-300">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                  <h3 className="text-xl sm:text-2xl font-bold group-hover:text-indigo-300 transition-colors uppercase tracking-tight">{project.title}</h3>
-                  <p className="text-white/60 text-sm leading-relaxed">{project.description}</p>
-                  {project.link && (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-1 px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-bold uppercase tracking-widest rounded-xl flex items-center justify-center gap-2 w-max transition-colors shadow-lg shadow-indigo-600/20 active:scale-95"
-                    >
-                      Ver Proyecto <ExternalLink className="w-3 h-3" />
-                    </a>
-                  )}
-                </div>
-              </article>
-            </AnimatedSection>
-          ))}
+        <ProjectWall projects={projects} />
 
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4 auto-rows-min md:auto-rows-[120px]"
+        >
           {/* --- PROCESS --- */}
           <AnimatedSection className="col-span-1 md:col-span-4 lg:col-span-6 mt-8 sm:mt-12 mb-2 px-2">
             <div className="flex items-end gap-3">
