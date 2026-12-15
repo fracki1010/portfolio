@@ -233,7 +233,7 @@ function ProjectPlate({ project, index, onOpen }) {
           src={images[0]}
           alt={project.alts?.[0] ?? title}
           loading="lazy"
-          className="w-full max-h-[32rem] object-contain transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+          className="mx-auto block h-auto max-w-full max-h-[32rem] rounded-2xl transition-transform duration-700 ease-out group-hover:scale-[1.02]"
         />
       </button>
       <div className={`md:col-span-5 flex flex-col gap-5 ${flip ? "md:order-1" : ""}`}>
