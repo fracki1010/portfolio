@@ -218,30 +218,40 @@ function SpecimenDialog({ project, onClose }) {
   );
 }
 
-function Specimen({ project, index, onOpen }) {
-  const large = index % 3 === 0;
+function ProjectPlate({ project, index, onOpen }) {
+  const flip = index % 2 === 1;
+  const { title, description, tech, link, images } = project;
   return (
-    <button
-      type="button"
-      onClick={() => onOpen(project)}
-      className={`group text-left flex flex-col gap-3 ${large ? "md:col-span-2" : ""}`}
-    >
-      <div className={`relative w-full ${large ? "aspect-[16/9]" : "aspect-[4/5]"} rounded-2xl bg-[#14302d] border border-[#c9d6d3] group-hover:border-[#3bb08f] overflow-hidden transition-colors`}>
+    <article className="grid md:grid-cols-12 gap-6 md:gap-10 items-center">
+      <button
+        type="button"
+        onClick={() => onOpen(project)}
+        aria-label={`Ampliar capturas de ${title}`}
+        className={`md:col-span-7 ${flip ? "md:order-2" : ""} cursor-zoom-in group`}
+      >
         <img
-          src={project.images[0]}
-          alt={project.alts?.[0] ?? project.title}
+          src={images[0]}
+          alt={project.alts?.[0] ?? title}
           loading="lazy"
-          className="w-full h-full object-contain p-4 transition-transform duration-700 ease-out group-hover:scale-105 group-focus-visible:scale-105"
+          className="w-full max-h-[32rem] object-contain transition-transform duration-700 ease-out group-hover:scale-[1.02]"
         />
-        <span className="absolute top-3 left-3 px-2 py-1 rounded bg-[#c9e7de] text-[10px] uppercase tracking-widest text-[#14302d] font-bold">
-          N° {String(index + 1).padStart(2, "0")}
-        </span>
+      </button>
+      <div className={`md:col-span-5 flex flex-col gap-5 ${flip ? "md:order-1" : ""}`}>
+        <p className="text-[10px] uppercase tracking-widest text-indigo-300 font-bold">N° {String(index + 1).padStart(2, "0")}</p>
+        <h3 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[0.95] tracking-tight">{title}</h3>
+        <p className="text-base font-light leading-relaxed text-white/70">{description}</p>
+        <ul className="flex flex-wrap gap-1.5">
+          {tech.map((t) => (
+            <li key={t} className="px-2 py-1 text-xs rounded-md border border-[#c9d6d3] bg-white">{t}</li>
+          ))}
+        </ul>
+        {link && link !== "#" && (
+          <a href={link} target="_blank" rel="noopener noreferrer" className="self-start inline-flex items-center gap-2 text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition-colors">
+            Ver proyecto <ExternalLink className="w-4 h-4" />
+          </a>
+        )}
       </div>
-      <div className="flex items-baseline justify-between gap-4 px-1">
-        <h3 className="text-lg font-semibold">{project.title}</h3>
-        <span className="shrink-0 text-[10px] uppercase tracking-widest text-indigo-300 group-hover:text-indigo-400 transition-colors">Ver ficha</span>
-      </div>
-    </button>
+    </article>
   );
 }
 
@@ -249,7 +259,7 @@ function ProjectWall({ projects }) {
   const [open, setOpen] = useState(null);
   const triggerRef = useRef(null);
 
-  const openSpecimen = (project) => {
+  const openPlate = (project) => {
     triggerRef.current = document.activeElement;
     setOpen(project);
   };
@@ -260,19 +270,21 @@ function ProjectWall({ projects }) {
   };
 
   return (
-    <AnimatedSection className="max-w-7xl mx-auto w-full mt-8 sm:mt-12 px-2">
-      <div className="flex items-end gap-3 mb-8 px-1">
-        <Code2 className="w-5 h-5 sm:w-6 sm:h-6 text-indigo-400" />
-        <h2 className="text-2xl sm:text-3xl font-bold">Proyectos <span className="text-white/20 font-light">Destacados</span></h2>
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-x-6 gap-y-12">
+    <div className="max-w-7xl mx-auto w-full mt-8 sm:mt-16 px-2">
+      <AnimatedSection>
+        <h2 className="text-5xl sm:text-7xl font-bold tracking-tight mb-12 sm:mb-20">
+          Proyectos <span className="text-white/20 font-light">Destacados</span>
+        </h2>
+      </AnimatedSection>
+      <div className="flex flex-col gap-20 sm:gap-28">
         {projects.map((project, idx) => (
-          <Specimen key={idx} project={project} index={idx} onOpen={openSpecimen} />
+          <AnimatedSection key={idx}>
+            <ProjectPlate project={project} index={idx} onOpen={openPlate} />
+          </AnimatedSection>
         ))}
       </div>
-      <div className="mt-12 h-2 rounded-full bg-[#2c8f78]/25" aria-hidden="true" />
       {open && <SpecimenDialog project={open} onClose={close} />}
-    </AnimatedSection>
+    </div>
   );
 }
 
